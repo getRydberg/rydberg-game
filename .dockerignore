@@ -1,0 +1,7 @@
+.git
+.env
+.env.*
+.impeccable
+.runtime
+minecraft-server-files
+node_modules

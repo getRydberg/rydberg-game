@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#151c15">
+  <title>Sign in · Rydberg Game</title>
+  <link rel="icon" href="/assets/favicon.png" type="image/png">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="wordmark" href="/" aria-label="Rydberg Game home"><span class="mark" aria-hidden="true"></span>Rydberg<span class="wordmark-game">Game</span></a>
+    </div>
+  </header>
+  <main class="shell login-main">
+    <section class="server login-panel" aria-labelledby="login-title">
+      <div class="cover minecraft-cover login-cover"></div>
+      <div class="login-content">
+        <h1 id="login-title">Sign in</h1>
+        <form method="post" action="/login">
+          <label for="password">Password</label>
+          <input id="password" name="password" type="password" autocomplete="current-password" maxlength="128" required>
+          <!-- login feedback -->
+          <button class="primary" type="submit">Sign in</button>
+        </form>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

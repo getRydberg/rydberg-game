@@ -1,0 +1,7 @@
+.env
+.env.*
+!.env.example
+.impeccable/
+.runtime/
+minecraft-server-files/
+node_modules/

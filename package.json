@@ -1,0 +1,7 @@
+{
+  "name": "rydberg-game",
+  "private": true,
+  "type": "module",
+  "scripts": { "start": "node backend/server.js", "test": "node --test" },
+  "dependencies": { "gamedig": "5.3.3" }
+}

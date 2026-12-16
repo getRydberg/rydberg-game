@@ -1,0 +1,58 @@
+services:
+  web-game:
+    build: .
+    container_name: rydberg-web-game
+    profiles: [game]
+    restart: unless-stopped
+    user: "${GAME_UID:-1000}:${GAME_GID:-1000}"
+    env_file:
+      - path: .env
+        required: false
+    volumes:
+      - type: bind
+        source: ${GAME_KUBE_CREDENTIALS:-./.runtime/kube}
+        target: /run/game-kube
+        read_only: true
+        bind:
+          create_host_path: false
+    networks:
+      - rydberg-net
+    labels:
+      traefik.enable: "true"
+      traefik.http.routers.game.rule: Host(`${GAME_WEB_HOST:-game.rydberg.app}`)
+      traefik.http.routers.game.entrypoints: web
+      traefik.http.services.game.loadbalancer.server.port: "8080"
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+
+  cluster-game:
+    image: docker.io/k0sproject/k0s:v1.36.4-k0s.0@sha256:fe8e06248c29272a0a92664869802834be24d5f495830b31826e81606ae5b36e
+    container_name: rydberg-cluster-game
+    hostname: cluster-game
+    profiles: [game]
+    restart: unless-stopped
+    privileged: true
+    command: ["k0s", "controller", "--single", "--config=/etc/k0s/rydberg.yaml"]
+    stop_grace_period: 150s
+    volumes:
+      - cluster-data-game:/var/lib/k0s
+      - ./deploy/k0s.yaml:/etc/k0s/rydberg.yaml:ro
+      - type: bind
+        source: ${GAME_MINECRAFT_DATA:-./.runtime/minecraft}
+        target: /srv/rydberg-minecraft
+        bind:
+          create_host_path: false
+    ports:
+      - "${GAME_BIND_IP:-127.0.0.1}:${GAME_BIND_PORT:-25565}:32565/tcp"
+    networks:
+      - rydberg-net
+
+volumes:
+  cluster-data-game:
+    name: rydberg-cluster-data-game
+    external: true
+
+networks:
+  rydberg-net:
+    external: true

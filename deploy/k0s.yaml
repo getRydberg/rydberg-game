@@ -1,0 +1,8 @@
+apiVersion: k0s.k0sproject.io/v1beta1
+kind: ClusterConfig
+metadata:
+  name: rydberg-game
+spec:
+  api:
+    sans:
+      - cluster-game
